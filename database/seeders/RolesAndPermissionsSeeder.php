@@ -36,6 +36,12 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'personas.export', 'display_name' => 'Exportar Personas (Excel)'],
             ['name' => 'audit.view', 'display_name' => 'Ver Logs del Sistema'],
             ['name' => 'audit.export', 'display_name' => 'Exportar Logs del Sistema'],
+
+            // Permisos de Estudiantes
+            ['name' => 'students.view', 'display_name' => 'Ver Estudiantes'],
+            ['name' => 'students.create', 'display_name' => 'Crear Estudiantes'],
+            ['name' => 'students.edit', 'display_name' => 'Editar Estudiantes'],
+            ['name' => 'students.delete', 'display_name' => 'Eliminar Estudiantes'],
         ];
 
         foreach ($permissions as $permissionData) {

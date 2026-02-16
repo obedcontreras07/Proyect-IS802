@@ -31,4 +31,9 @@ class Persona extends BaseModel
     {
         return "{$this->nombre} {$this->apellido}";
     }
+
+    public function student()
+    {
+        return $this->hasOne(Student::class);
+    }
 }

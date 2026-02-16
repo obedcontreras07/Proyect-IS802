@@ -81,6 +81,71 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('permission:personas.delete')
         ->delete('/personas/{persona}', [\App\Http\Controllers\PersonaController::class, 'destroy'])
         ->name('personas.destroy');
+
+
+    // Ubicaciones Routes
+    Route::group(['prefix' => 'ubicaciones', 'as' => 'ubicaciones.'], function () {
+        // Departamentos
+        Route::middleware('permission:departamentos.index')
+            ->get('/departamentos', [\App\Http\Controllers\DepartamentoController::class, 'index'])
+            ->name('departamentos.index');
+
+        Route::middleware('permission:departamentos.create')
+            ->get('/departamentos/create', [\App\Http\Controllers\DepartamentoController::class, 'create'])
+            ->name('departamentos.create');
+
+        Route::middleware('permission:departamentos.create')
+            ->post('/departamentos', [\App\Http\Controllers\DepartamentoController::class, 'store'])
+            ->name('departamentos.store');
+
+        Route::middleware('permission:departamentos.index')
+            ->get('/departamentos/{departamento}', [\App\Http\Controllers\DepartamentoController::class, 'show'])
+            ->name('departamentos.show');
+
+        Route::middleware('permission:departamentos.edit')
+            ->get('/departamentos/{departamento}/edit', [\App\Http\Controllers\DepartamentoController::class, 'edit'])
+            ->name('departamentos.edit');
+
+        Route::middleware('permission:departamentos.edit')
+            ->put('/departamentos/{departamento}', [\App\Http\Controllers\DepartamentoController::class, 'update'])
+            ->name('departamentos.update');
+
+        Route::middleware('permission:departamentos.delete')
+            ->delete('/departamentos/{departamento}', [\App\Http\Controllers\DepartamentoController::class, 'destroy'])
+            ->name('departamentos.destroy');
+    });
+
+
+    // Estudiantes CRUD
+    Route::middleware('permission:students.view')
+        ->get('/students', [\App\Http\Controllers\StudentController::class, 'index'])
+        ->name('students.index');
+
+    Route::middleware('permission:students.create')
+        ->get('/students/create', [\App\Http\Controllers\StudentController::class, 'create'])
+        ->name('students.create');
+
+    Route::middleware('permission:students.create')
+        ->post('/students', [\App\Http\Controllers\StudentController::class, 'store'])
+        ->name('students.store');
+
+    Route::middleware('permission:students.view')
+        ->get('/students/{student}', [\App\Http\Controllers\StudentController::class, 'show'])
+        ->name('students.show');
+
+    Route::middleware('permission:students.edit')
+        ->get('/students/{student}/edit', [\App\Http\Controllers\StudentController::class, 'edit'])
+        ->name('students.edit');
+
+    Route::middleware('permission:students.edit')
+        ->put('/students/{student}', [\App\Http\Controllers\StudentController::class, 'update'])
+        ->name('students.update');
+
+    Route::middleware('permission:students.delete')
+        ->delete('/students/{student}', [\App\Http\Controllers\StudentController::class, 'destroy'])
+        ->name('students.destroy');
 });
 
 require __DIR__.'/auth.php';
+
+
